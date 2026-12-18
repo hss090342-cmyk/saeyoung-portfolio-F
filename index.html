@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이새영 | Interior Architecture Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Fixed Navigation -->
+  <header id="site-header">
+    <a href="#hero" class="logo">Lee Sae Young</a>
+    <div class="header-right">
+      <nav aria-label="Primary Navigation">
+        <a href="#about">ABOUT</a>
+        <a href="#works">WORKS</a>
+        <a href="#contact">CONTACT</a>
+      </nav>
+      <div class="theme-switcher" aria-label="Theme Switcher">
+        <button class="theme-btn active" data-set-theme="gallery" type="button">Gallery</button>
+        <button class="theme-btn" data-set-theme="studio" type="button">Dark</button>
+        <button class="theme-btn" data-set-theme="magazine" type="button">Magazine</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Hero Section -->
+  <section id="hero" class="hero">
+    <img src="assets/hero.png" alt="이새영 실내건축 포트폴리오 메인 이미지" class="hero-bg" />
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-name">Lee sae young</h1>
+      <p class="hero-slogan">Form Follows Life</p>
+    </div>
+    <a href="#about" class="scroll-hint">Scroll</a>
+  </section>
+
+  <!-- 2. About Section -->
+  <section id="about" class="content-section">
+    <div class="section-header">
+      <h2 class="section-title">About</h2>
+      <span class="section-index">01</span>
+    </div>
+    <div class="about-grid">
+      <div class="philosophy">
+        <p>공간은 머무는 사람의 일상과 감각을 담는 조용한 그릇이라고 생각합니다.</p>
+        <p>빛의 흐름과 재료의 물성, 동선의 여백이 어우러질 때 비로소 살아있는 공간이 완성됩니다.</p>
+        <p>삶의 방식을 먼저 관찰하고, 그 위에 가장 자연스러운 형태를 짓는 실내건축을 탐구합니다.</p>
+      </div>
+      <div class="tools-block">
+        <h3>Design Tools</h3>
+        <ul class="tools-list">
+          <li>AutoCAD</li>
+          <li>SketchUp</li>
+          <li>Illustrator</li>
+          <li>Photoshop</li>
+          <li>Enscape</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Works Section -->
+  <section id="works" class="content-section">
+    <div class="section-header">
+      <h2 class="section-title">Works</h2>
+      <span class="section-index">02</span>
+    </div>
+    <div class="works-grid">
+      <article class="work-card" data-href="assets/2-1.jpg">
+        <div class="work-thumb">
+          <img src="assets/2-1.png" alt="2-1 프로젝트" />
+        </div>
+        <div class="work-info">
+          <p class="work-meta">Project 01 · 2-1</p>
+          <h3 class="work-title">2-1 프로젝트</h3>
+          <p class="work-desc">사람과 공간을 자연스럽게 이어주는 실내건축 프로젝트</p>
+        </div>
+      </article>
+
+      <article class="work-card" data-href="assets/2-2.jpg">
+        <div class="work-thumb">
+          <img src="assets/2-2.png" alt="2-2 프로젝트" />
+        </div>
+        <div class="work-info">
+          <p class="work-meta">Project 01 · 2-2</p>
+          <h3 class="work-title">2-2 프로젝트</h3>
+          <p class="work-desc">일상의 동선과 빛의 변화를 담아낸 실내 공간 설계 프로젝트</p>
+        </div>
+      </article>
+
+      <article class="work-card" data-href="assets/3-1.jpg">
+        <div class="work-thumb">
+          <img src="assets/3-1.png" alt="3-1 프로젝트" />
+        </div>
+        <div class="work-info">
+          <p class="work-meta">Project 02 · 3-1</p>
+          <h3 class="work-title">3-1 프로젝트</h3>
+          <p class="work-desc">재료의 물성과 비례감을 중심으로 구성한 공간 스터디</p>
+        </div>
+      </article>
+
+      <article class="work-card" data-href="assets/3-2.jpg">
+        <div class="work-thumb">
+          <img src="assets/3-2.png" alt="3-2 프로젝트" />
+        </div>
+        <div class="work-info">
+          <p class="work-meta">Project 03 · 3-2</p>
+          <h3 class="work-title">3-2 프로젝트</h3>
+          <p class="work-desc">머무름과 열림의 경계를 탐구한 심화 실내건축 프로젝트</p>
+        </div>
+      </article>
+
+      <article class="work-card" data-href="assets/p-term.pdf">
+        <div class="work-thumb">
+          <img src="assets/p-term.jpg" alt="P학기 프로젝트 - 담금주 전시 수납장" />
+        </div>
+        <div class="work-info">
+          <p class="work-meta">Project 04 · P학기</p>
+          <h3 class="work-title">P학기 프로젝트</h3>
+          <p class="work-desc">가구2팀 담금주 전시 수납장 제작 프로젝트 (클릭 시 PPT 열기)</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 4. Contact Section -->
+  <section id="contact" class="content-section">
+    <div class="section-header">
+      <h2 class="section-title">Contact</h2>
+      <span class="section-index">03</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <p class="contact-label">Phone</p>
+        <a href="tel:01032622421" class="contact-value">010-3262-2421</a>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">Email</p>
+        <a href="mailto:hss090342@naver.com" id="copy-email" class="contact-value">hss090342@naver.com</a>
+      </div>
+      <div class="contact-item">
+        <p class="contact-label">Instagram</p>
+        <a href="https://www.instagram.com/222new000/" target="_blank" rel="noopener noreferrer" class="contact-value">
+          @222new000
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 Lee Sae Young. All rights reserved.</span>
+    <span>Interior Architecture Portfolio</span>
+  </footer>
+
+  <!-- Work Detail Modal -->
+  <div id="work-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close" type="button" aria-label="닫기">×</button>
+      <div class="modal-image-wrap">
+        <img id="modal-img" src="" alt="" />
+      </div>
+      <div class="modal-body">
+        <p id="modal-meta" class="modal-meta"></p>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">이메일이 복사되었습니다</div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
