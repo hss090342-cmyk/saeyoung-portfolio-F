@@ -1,4 +1,4 @@
-﻿    :root {
+    :root {
       /* Default: 차분한 건축 갤러리 */
       --bg: #f4f2ed;
       --surface: #ebe8e1;
@@ -92,7 +92,7 @@
     }
 
     .logo {
-      font-family: var(--font-serif);
+      font-family: "SUIT Variable", "SUIT", sans-serif;
       font-size: 1.25rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -199,7 +199,7 @@
     }
 
     .hero-name {
-      font-family: var(--font-serif);
+      font-family: "SUIT Variable", "SUIT", sans-serif;
       font-size: clamp(2.5rem, 5vw, 4.25rem);
       font-weight: 300;
       letter-spacing: 0.22em;
@@ -258,22 +258,39 @@
     }
 
     /* Section 2: About */
-    .about-grid {
+    .about-top {
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 80px;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
       align-items: start;
+      margin-bottom: 56px;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .philosophy {
-      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-      line-height: 2.05;
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      line-height: 1.95;
       font-weight: 300;
       color: var(--text);
     }
 
     .philosophy p+p {
-      margin-top: 10px;
+      margin-top: 12px;
     }
 
     .tools-block h3 {
@@ -285,18 +302,65 @@
       margin-bottom: 24px;
     }
 
-    .tools-list {
-      list-style: none;
+    .tools-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 24px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
     }
 
-    .tools-list li {
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
+    .tool-card {
+      aspect-ratio: 1 / 1;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .tool-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .tool-name {
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    @media (max-width: 768px) {
+      .about-top {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .about-photo {
+        max-width: 220px;
+      }
+
+      .tools-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     /* Section 3: Works */
@@ -361,6 +425,162 @@
       font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.6;
+    }
+
+    /* Flippable Project Cards */
+    .work-card--flippable {
+      perspective: 1200px;
+      background-color: transparent;
+      border: none;
+      overflow: visible;
+    }
+
+    .work-card--flippable:hover {
+      transform: translateY(-4px);
+      box-shadow: none;
+    }
+
+    .work-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card--flippable.is-flipped .work-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .work-card-front,
+    .work-card-back {
+      width: 100%;
+      height: 100%;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .work-card--flippable:hover .work-card-front,
+    .work-card--flippable:hover .work-card-back {
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .work-card-front {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .work-card-front .work-info {
+      flex: 1;
+      padding-bottom: 12px;
+    }
+
+    .work-card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .work-back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    .work-back-header .work-title {
+      font-size: 1rem;
+      margin-bottom: 2px;
+    }
+
+    .work-subtitle {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .card-flip-btn {
+      align-self: flex-end;
+      margin: 0 20px 18px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-family: inherit;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      background-color: transparent;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .card-flip-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .card-flip-btn--back {
+      margin: 0;
+      flex-shrink: 0;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+    }
+
+    .work-specs {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .work-specs strong {
+      color: var(--text);
+      font-weight: 500;
+      margin-right: 6px;
+    }
+
+    .work-back-body {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 4px;
+      font-size: 0.8rem;
+      line-height: 1.65;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .work-tagline {
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .work-open-hint {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: right;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin: 0;
     }
 
     /* Section 4: Contact */
