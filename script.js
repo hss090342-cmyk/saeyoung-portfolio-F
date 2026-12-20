@@ -97,6 +97,22 @@
       }
     });
 
+    // Architectural Field Trip Photos Lightbox
+    const photoItems = document.querySelectorAll(".photo-item");
+    photoItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const img = item.querySelector("img");
+        if (!img) return;
+        modalImg.src = img.src;
+        modalImg.alt = img.alt || "Architectural field trip photo";
+        modalMeta.textContent = "Architectural field trip photos";
+        modalTitle.textContent = "";
+        modalDesc.textContent = "";
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && modal.classList.contains("open")) {
         closeModal();
